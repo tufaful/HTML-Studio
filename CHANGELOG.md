@@ -1,27 +1,22 @@
 # Changelog
 
-All notable changes to **HTML Studio** are documented in this file.
+All notable releases and updates to **HTML Studio** are documented here.
 
-## [1.0.0] — Final Release
+## [1.0.0] — Initial Public Release
 
-### Added
-- **Offline CodeMirror 6 Engine** (`cm6.bundle.js`, ~622 KB) for HTML, CSS, JavaScript/JSX, JSON, and Markdown, plus a native Compose **Lite** fallback editor, Emmet abbreviation expansion, and inline HEX/RGB/HSL color picker.
-- **Gboard-Friendly Coding Mode** — Autocorrect, auto-capitalization, spellcheck, and word predictions permanently disabled across CodeMirror 6 (`EditorView.contentAttributes`), `index.html`, Lite fallback editor, Console REPL, Find & Replace, Color Picker, and File Explorer inputs.
-- **Sticky `Ctrl` & `Alt` Modifier Keys** — One-shot toggle pills pinned on the bottom coding bar (with `CTRL+` / `ALT+` status-line indicator) supporting Gboard `beforeinput` interception and hardware keyboards for `Ctrl+S`, `Ctrl+Shift+S`, `Ctrl+Enter`, `Ctrl+F`, `Ctrl+G`, `Ctrl+E`, `Ctrl+Z`, `Ctrl+Y`, `Ctrl+A`, `Ctrl+/`, and `Alt+D`.
-- **12 Built-In Starter Templates** — 10 offline templates (including 3 multi-page/multi-file showcase demos: `multi_page`, `notes_multi`, `docs_portal`) and 2 clearly labeled CDN starters (`bootstrap`, `tailwind`).
-- **Multi-File Workspace & Safe Assets** — Single HTML and Multi-File modes, prominent `Files ▾` and `+ Files` explorer triggers, nested folder CRUD, lossless CM6 content flushing before tab switches, Photo Picker + SAF imports, duplicate asset conflict prompt (`Replace` / `Keep Both`), and atomic `.tmp` writes.
-- **Isolated Live Preview, Console & Diagnostics** — Virtual HTTPS origin (`https://preview.htmlstudio.local/`) with `wav`/`ogg`/`webm` MIME support, viewport presets + custom dimensions, draggable split pane, fullscreen toggle, interactive JS REPL, and offline heuristic validator.
-- **GitHub Release & CI Setup** — Added MIT `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`, GitHub Actions workflow (`.github/workflows/android-ci.yml`), and release-safe `.gitignore` entries.
+### Highlights for Users
+- **Offline Web IDE** — Built-in CodeMirror 6 editor supporting HTML, CSS, JavaScript/JSX, JSON, and Markdown with syntax highlighting, autocomplete, folding, bracket matching, multi-cursor, Emmet expansion, inline HEX/RGB/HSL color picker, find & replace, go-to-line, and code formatting — plus an automatic **Lite** fallback editor.
+- **Built for Mobile Typing (Gboard-Friendly)** — Autocorrect, auto-capitalization, spellcheck, and word predictions are permanently disabled across the code editor, Lite fallback, Console REPL, Find & Replace, Color Picker, and File Explorer.
+- **Split Editor Toolbar (Phones & Tablets)** — Clean separation between top editing actions (**Undo**, **Redo**, **Find**, **Format**, **Emmet**, **Color Picker**, **Comment**) and a bottom coding bar with pinned **Ctrl** and **Alt** sticky toggle keys, arrow keys (`←` / `→`), `TAB`, and language-aware snippets. The monospace status line sits neatly above the bottom coding bar.
+- **Sticky `Ctrl` & `Alt` Shortcuts** — Trigger real IDE shortcuts (`Ctrl+S`, `Ctrl+Shift+S`, `Ctrl+Enter`, `Ctrl+F`, `Ctrl+G`, `Ctrl+E`, `Ctrl+Z`, `Ctrl+Y`, `Ctrl+A`, `Ctrl+/`, `Alt+D`) from either your soft keyboard or a connected hardware keyboard.
+- **12 Starter Templates** — 10 fully offline blueprints (including **Multi-Page Website**, **Notes App**, and **Docs Portal**) plus 2 clearly labeled CDN starters (**Bootstrap Starter** and **Tailwind Starter**), each with a custom wireframe preview.
+- **Multi-File Projects & Safe Assets** — Nested folder management, flush VS Code-style tabs with language dots, safe tab switching with no lost edits, Photo Picker image import, system file picker import for fonts/audio/video, duplicate asset conflict prompt (`Replace`, `Keep Both`, `Cancel`), ZIP import/export, and crash-recovery drafts.
+- **Isolated Live Preview, Console & Checks** — Preview projects over a local virtual HTTPS origin with responsive presets (`Full`, `Mobile`, `Tablet`, `Desktop`, `Custom`), fullscreen mode, draggable split pane on wide screens, live JS REPL & error capture, and fast offline project checks.
+- **Adaptive Workspace & Personalization** — Streamlined Workspace Hub, grouped Settings, System/Light/Dark shell themes with 6 accent colors and opacity controls, and an always-light high-contrast code editor.
 
-### Improved
-- **Split Editor Toolbar (Phone & Tablet)** — Separated editing controls into a top action bar (**Undo**, **Redo**, **Find**, **Format**, **Emmet**, **Color Picker**, **Comment**) and a bottom coding bar (pinned **Ctrl**/**Alt**, cursor `←`/`→`, `TAB`, and language snippets) with the monospace status line positioned above the bottom bar.
-- **Pro-IDE UI Redesign** — Streamlined Workspace Hub dashboard, flush VS Code-style file tabs with language dots, underline pane switcher (`Code`, `Preview`, `Console`, `Checks`), custom `Canvas` wireframe template thumbnails, grouped hairline-divided Settings (with 50 ms slider debounce), and always-light `PureLightIdeTheme`.
-
-### Security & Hardening
-- Configured `applicationId` as `com.tufaful.htmlstudio` (`namespace = com.example`).
-- Enforced `allowFileAccess = false`, `allowContentAccess = false`, `usesCleartextTraffic="false"`, `MIXED_CONTENT_NEVER_ALLOW`, canonical `PathSecurity` traversal checks, and Zip Bomb limits (`1000` entries, `20 MB`/entry, `80 MB` total).
-- Enabled R8 code minification and resource shrinking (`isMinifyEnabled = true`, `isShrinkResources = true`) with explicit keep rules for `@JavascriptInterface` bridges (`EditorJsBridge`, `PreviewConsoleBridge`), Room entities/DAOs, and persisted enums in `app/proguard-rules.pro`, plus `backup_rules.xml` and `data_extraction_rules.xml`.
-
-### Verification
-- Verified `editor-web` esbuild bundle output (`cm6.bundle.js`, ~622 KB) and confirmed raw-input/sticky-modifier symbols.
-- Verified Android compilation (`compile_applet`), release R8 shrinking (`:app:minifyReleaseWithR8`: single `classes.dex` at `3.31 MB` uncompressed / `~1.68 MB` compressed), and all **52** unit & Robolectric tests (`52 passed, 0 failed`).
+### Security & Release Quality
+- Set final Android Application ID to `com.tufaful.htmlstudio` (Android 7.0+ / API 24–37).
+- Blocked unrestricted `file://` and cleartext HTTP access in WebViews, enforced safe path confinement and ZIP size limits (`1000` files, `20 MB`/file, `80 MB` total), and avoided broad storage permissions.
+- Enabled release code shrinking and resource optimization (R8) with explicit keep rules for editor/console bridges and saved project data.
+- Configured automated GitHub Actions Release CI (`.github/workflows/android-ci.yml`) to verify the offline editor bundle, run all **52** unit & Robolectric tests, and build signed **Release APK & AAB** packages using repository secrets (publishing GitHub Releases automatically on `v*` tags).
+- Resolved a timing race condition in `IdeMultiFileWorkflowRobolectricTest` so the full test suite passes reliably across CI runners (`52 passed, 0 failed`).

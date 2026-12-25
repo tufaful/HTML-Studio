@@ -1,12 +1,14 @@
 # Security Policy
 
+HTML Studio is designed to let you safely write, import, and preview web code directly on your Android device.
+
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in **HTML Studio**, please **do not** open a public issue with exploit details. Report it privately through GitHub Security Advisories (or to the repository maintainer directly) with:
+If you discover a security issue, please **do not** share exploit details in a public GitHub issue. Report it privately through **GitHub Security Advisories** (or directly to the repository maintainer) and include:
 
-- Affected version and Android API level
-- Minimal reproduction steps or proof-of-concept
-- Expected vs. actual security impact
+- The app version (`1.0`) and your Android version / API level
+- Clear steps to reproduce the issue
+- What you expected vs. what actually happened
 
 ## Supported Versions
 
@@ -14,11 +16,10 @@ If you discover a security vulnerability in **HTML Studio**, please **do not** o
 | --- | --- |
 | `1.0.x` | Yes |
 
-## Security Architecture Highlights
+## How HTML Studio Protects Your Device
 
-- **No unrestricted `file://` access** in Editor or Preview WebViews (`allowFileAccess = false`, `allowContentAccess = false`).
-- **Virtual origin isolation** (`https://preview.htmlstudio.local/`) with `usesCleartextTraffic="false"` and `MIXED_CONTENT_NEVER_ALLOW`.
-- **Canonical path confinement & ZIP guards** (`1000` max entries, `20 MB` max single entry, `80 MB` max total extracted size).
-- **Minimal JS bridges** (`EditorJsBridge` & `PreviewConsoleBridge`) retained explicitly in `app/proguard-rules.pro`.
-- **Zero broad storage permissions** — media and documents use Android Photo Picker and SAF.
-- **Secret & keystore hygiene** — release signing credentials must be injected via `KEYSTORE_PATH`, `STORE_PASSWORD`, and `KEY_PASSWORD` environment variables and must never be committed to source control.
+- **Sandboxed Web Preview** — Both the code editor and Live Preview run with unrestricted `file://` and `content://` access turned off. Projects are served through an isolated virtual HTTPS origin (`https://preview.htmlstudio.local/`), and cleartext HTTP / mixed content are blocked.
+- **No Broad Storage Permissions** — Your gallery and personal files are never scanned. You grant access only to the specific image, file, or ZIP archive you pick via Android's Photo Picker or system file picker.
+- **Safe ZIP & File Handling** — Path validation prevents files from escaping a project's private folder, and ZIP imports enforce strict safety limits (`1000` files max, `20 MB` per file, `80 MB` total extracted size). Duplicate asset imports ask before overwriting (`Replace`, `Keep Both`, or `Cancel`).
+- **Minimal JavaScript Bridges** — Editor and console WebViews expose only strictly scoped communication methods, with zero direct access to your device's filesystem or sensitive Android APIs.
+- **Signing Key Hygiene** — Official release builds are signed via protected CI secrets (`RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`, `KEY_PASSWORD`). Private keystores (`.jks`) and passwords are never committed to source control.

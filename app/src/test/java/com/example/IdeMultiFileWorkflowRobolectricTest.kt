@@ -18,6 +18,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
+import java.util.concurrent.CopyOnWriteArrayList
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -68,6 +69,11 @@ class IdeMultiFileWorkflowRobolectricTest {
         val project = repo.createProjectFromTemplate("Multi Test", ProjectTemplates.findById("web_trio"))
         val vm = IdeViewModel(project.id, repo)
 
+        val emittedCommands = CopyOnWriteArrayList<EditorCommand>()
+        val collectJob = backgroundScope.launch(testDispatcher) {
+            vm.commands.collect { emittedCommands.add(it) }
+        }
+
         // Initial load opens index.html as active and pre-loads CSS/JS/README tabs
         awaitCondition { vm.uiState.value.activeTabPath == "index.html" }
         assertEquals(
@@ -114,12 +120,14 @@ class IdeMultiFileWorkflowRobolectricTest {
             vm.uiState.value.tabs.map { it.relativePath }
         )
 
-        // Closing a background tab does not reload or replace the active tab
-        val emittedCommands = mutableListOf<EditorCommand>()
-        val collectJob = backgroundScope.launch(testDispatcher) {
-            vm.commands.collect { emittedCommands.add(it) }
-        }
+        // Wait until the LoadDocument command for the previous switch has been emitted
         val verBeforeBgClose = vm.uiState.value.loadVersion
+        awaitCondition {
+            emittedCommands.any { it is EditorCommand.LoadDocument && it.version == verBeforeBgClose }
+        }
+        emittedCommands.clear()
+
+        // Closing a background tab does not reload or replace the active tab
         vm.closeTab("js/app.js")
         assertEquals("css/style.css", vm.uiState.value.activeTabPath)
         assertEquals(verBeforeBgClose, vm.uiState.value.loadVersion)
@@ -134,7 +142,10 @@ class IdeMultiFileWorkflowRobolectricTest {
         vm.closeTab("css/style.css")
         assertEquals("about.html", vm.uiState.value.activeTabPath)
         assertEquals(verBeforeBgClose + 1, vm.uiState.value.loadVersion)
-        assertTrue(emittedCommands.last() is EditorCommand.LoadDocument)
+        assertTrue(
+            "Expected LoadDocument for version ${verBeforeBgClose + 1}, got: $emittedCommands",
+            emittedCommands.any { it is EditorCommand.LoadDocument && it.version == verBeforeBgClose + 1 }
+        )
 
         collectJob.cancel()
     }

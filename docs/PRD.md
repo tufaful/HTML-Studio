@@ -1,48 +1,50 @@
-# Product Requirements Document (PRD)
+# Product Overview & Requirements (PRD)
 
 - **Product:** HTML Studio — Mobile Web IDE
-- **Application ID:** `com.tufaful.htmlstudio` (`namespace = com.example`)
-- **Version:** `1.0` (`versionCode = 1`, Min SDK `24`, Target/Compile SDK `37`)
+- **Application ID:** `com.tufaful.htmlstudio`
+- **Version:** `1.0` (`versionCode = 1`)
+- **Platform:** Android 7.0+ (API 24–37), Phones, Foldables & Tablets
 
-## Goals
-Deliver a complete, offline-first Android IDE for creating, editing, previewing, debugging, validating, and exporting single-file and multi-file HTML, CSS, JavaScript, JSON, and Markdown web projects with a fast, developer-grade UI.
+## Vision
+Give students, hobbyists, and web developers a fast, private, offline-first Android workspace where creating, previewing, debugging, and sharing real HTML, CSS, JavaScript, JSON, and Markdown projects feels effortless on a touchscreen.
 
-## Implemented Scope
+## Key User Flows & Implemented Features
 
 ### 1. Workspace Hub (Dashboard)
-- Clean workspace header with live project/file counts and direct `+ New` creation action.
-- Compact 4-action utility strip (`Scratch`, `HTML` import, `ZIP` import, `Templates`).
-- Real-time project search, horizontal recent-files strip, grouped project list with hairline dividers, and row context actions (`Rename`, `Save As Copy`, `Export ZIP`, `Share ZIP`, `Delete`).
+- Clear project and file summary with a direct **+ New** button.
+- Four one-tap utility actions: **Scratch**, **HTML** import, **ZIP** import, and **Templates**.
+- Live project search, horizontal recent-files strip, clean hairline-divided project list, and quick actions (**Rename**, **Save As Copy**, **Export ZIP**, **Share ZIP**, **Delete**).
 
-### 2. Code Editor (`CodeMirror 6` + `Lite` Fallback)
-- Locally bundled CodeMirror 6 engine (`HTML`, `CSS`, `JS/JSX`, `JSON`, `Markdown`) with line numbers, folding, bracket matching, autocomplete, multi-cursor, Emmet expansion, inline color picker, find/replace, go-to-line, undo/redo, code formatting, and hardware keyboard shortcuts.
-- **Gboard-Friendly Raw Input Mode:** Autocorrect, auto-capitalization, spellcheck, and word predictions are always off inside CodeMirror 6, the Lite fallback editor, Console REPL, Find & Replace, Color Picker, and File Explorer inputs.
-- **Split Toolbar (Phones & Tablets):**
-  - *Top Action Bar* (above code): `Undo`, `Redo`, `Find`, `Format`, `Emmet (Em)`, `Color Picker`, and `Comment Toggle`.
-  - *Status Line* (above bottom bar): `CM6` / `Lite`, armed `CTRL+` / `ALT+` indicator, language, cursor coordinates, and dirty/clean status.
-  - *Bottom Coding Bar* (above keyboard): pinned `Ctrl` and `Alt` sticky toggle keys plus horizontally scrollable cursor arrows (`←` / `→`), `TAB`, and language-specific symbols/snippets.
-- Flush browser/VS Code-style editor tab rail with file-extension color dots, active-tab accent bar, tab reordering (`Move Left`/`Right`), rename, save-as, background tab close without resetting the active tab, and lossless CM6 `FlushContent` sync before tab switching.
+### 2. Mobile-First Code Editor
+- Locally bundled **CodeMirror 6** editor (HTML, CSS, JS/JSX, JSON, Markdown) with line numbers, folding, bracket matching, autocomplete, multi-cursor, Emmet expansion, inline color picker, find & replace, go-to-line, formatting, and hardware keyboard shortcuts.
+- Automatic **Lite** fallback editor if WebView initialization is unavailable on a device.
+- **Gboard-Friendly Coding Mode** with autocorrect, auto-capitalization, spellcheck, and suggestions turned off across every code and developer input.
+- **Split Editor Toolbar (Phones & Tablets):**
+  - *Top Action Bar* — **Undo**, **Redo**, **Find**, **Format**, **Emmet (`Em`)**, **Color Picker**, and **Comment Toggle**.
+  - *Status Line* — Engine (`CM6` / `Lite`), armed `CTRL+` / `ALT+` indicator, language, line/column coordinates, and save state.
+  - *Bottom Coding Bar* — Pinned **Ctrl** and **Alt** sticky keys plus scrollable arrow keys (`←` / `→`), `TAB`, and language-aware symbols/snippets.
+- Flush editor tab rail with file-extension color dots, tab reordering, background tab close without reloading the active file, and lossless save-flush before tab switches.
 
-### 3. Multi-File Explorer & Asset Manager
-- Single-file and multi-file project support with nested folder trees.
-- Prominent `Files ▾` top-bar trigger and `+ Files` tab-rail trigger for immediate multi-file discoverability, auto-opening up to 6 key project files on launch.
-- Full file/folder CRUD, Photo Picker image import, SAF file/font/audio/video import (including `wav`, `ogg`, `webm`, `svg`, `woff2`), and duplicate filename collision dialog (`Replace`, `Keep Both`, `Cancel`).
+### 3. Multi-File Projects & Assets
+- Single-file and multi-file projects with nested folder trees (`css/`, `js/`, `pages/`, `assets/`).
+- Prominent **Files ▾** and **+ Files** triggers that auto-open up to 6 key project files on launch.
+- Full file/folder CRUD, Photo Picker image import, system file picker import for fonts/audio/video (`wav`, `ogg`, `webm`, `svg`, `woff2`), and duplicate-name prompt (**Replace**, **Keep Both**, **Cancel**).
 
-### 4. Live Preview, Console & Diagnostics
-- Virtual HTTPS origin (`https://preview.htmlstudio.local/`) serving saved workspace assets plus unsaved editor overrides without unrestricted `file://` access.
-- Responsive viewport presets (`Full`, `Mobile`, `Tablet`, `Desktop`, `Custom`), fullscreen toggle, draggable split pane on wide screens (`>= 700.dp`), and underline pane switcher (`Code`, `Preview`, `Console`, `Checks`).
-- Console log & error capture (`log`, `info`, `warn`, `error`, uncaught exceptions, unhandled rejections) plus an interactive JS REPL.
-- Offline heuristic HTML/CSS/JS/JSON syntax, basic accessibility, and missing relative asset validator with line jump support.
+### 4. Live Preview, Console & Checks
+- Isolated virtual HTTPS preview origin (`https://preview.htmlstudio.local/`) serving saved files and live unsaved edits without unrestricted `file://` access.
+- Responsive viewport presets (`Full`, `Mobile`, `Tablet`, `Desktop`, `Custom`), fullscreen toggle, draggable split pane on wide screens (`>= 700.dp`), and underline switcher (`Code`, `Preview`, `Console`, `Checks`).
+- Built-in JavaScript REPL plus `console.log`/`info`/`warn`/`error` and runtime error capture.
+- Fast offline heuristic checks for syntax issues, basic accessibility, and missing relative assets with tap-to-jump line navigation.
 
-### 5. Templates & Settings
-- **12 Starter Templates:** 10 fully offline (including 3 multi-page / multi-file showcase demos: `multi_page`, `notes_multi`, `docs_portal`) and 2 clearly labeled CDN starters (`bootstrap`, `tailwind`), each rendered with a custom Canvas wireframe thumbnail.
-- **Grouped Settings:** `APPEARANCE` (System/Light/Dark, 6 accents, surface opacity), `EDITOR` (font size `10..26sp`, indent width, tabs, word wrap, line numbers, auto save, format on save), `PREVIEW` (auto refresh, allow external CDNs, debounce `200..2000ms`), `STORAGE & SHORTCUTS`, and `ABOUT`.
-- **Always-Light IDE:** `PureLightIdeTheme` wraps the IDE screen, explorer, asset manager, menus, and dialogs for consistent high-contrast code readability.
+### 5. Starter Templates & Settings
+- **12 Starter Templates:** 10 fully offline (including `Multi-Page Website`, `Notes App`, and `Docs Portal`) and 2 optional CDN starters (`Bootstrap Starter`, `Tailwind Starter`), each with a crisp wireframe thumbnail.
+- **Grouped Settings:** Appearance (System/Light/Dark, 6 accents, surface opacity), Editor (font size `10–26sp`, indent width, tabs/spaces, word wrap, line numbers, auto-save, format on save), Preview (auto-refresh, debounce `200–2000ms`, Allow External CDNs), Storage & Shortcuts, and About.
+- **Always-Light IDE Workspace** ensuring high contrast for code regardless of the app shell theme.
 
-### 6. Security & Durability
-- Zero unrestricted `file://` access, Zip Slip & Zip Bomb limits, atomic file writes, Room crash-recovery drafts, zero broad storage permissions, R8/ProGuard keep rules for `@JavascriptInterface` and Room, and explicit Android backup/data-extraction rules.
+### 6. Privacy, Durability & Release Readiness
+- Local-only storage, zero broad storage permissions, atomic file writes, Room crash-recovery drafts, Zip Slip & Zip Bomb limits, R8 code/resource shrinking, and automated signed Release APK/AAB builds via GitHub Actions.
 
 ## Known Limitations
-- External CDN templates (`Bootstrap Starter`, `Tailwind Starter`) require enabling **Allow External CDNs** and an active internet connection to load remote assets in Live Preview.
-- Diagnostics rely on fast offline heuristic checks rather than full W3C HTML5, ESLint, or Stylelint parsers.
-- Release APK/AAB signing requires developer-provided keystore environment variables (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`).
+- **External CDN Templates** (`Bootstrap Starter`, `Tailwind Starter`) require enabling **Allow External CDNs** and an active internet connection to preview remote styles and scripts.
+- **Checks** use fast offline heuristic rules rather than full W3C HTML5, ESLint, or Stylelint engines.
+- **Signed Releases** require configuring `RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD` in GitHub Secrets (or supplying `KEYSTORE_PATH`, `STORE_PASSWORD`, and `KEY_PASSWORD` locally).
