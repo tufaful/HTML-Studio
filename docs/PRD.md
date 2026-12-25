@@ -47,4 +47,4 @@ Give students, hobbyists, and web developers a fast, private, offline-first Andr
 ## Known Limitations
 - **External CDN Templates** (`Bootstrap Starter`, `Tailwind Starter`) require enabling **Allow External CDNs** and an active internet connection to preview remote styles and scripts.
 - **Checks** use fast offline heuristic rules rather than full W3C HTML5, ESLint, or Stylelint engines.
-- **Signed Releases** require configuring `RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD` in GitHub Secrets (or supplying `KEYSTORE_PATH`, `STORE_PASSWORD`, and `KEY_PASSWORD` locally).
+- **Signed Releases** require configuring `KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD` in GitHub Secrets (or supplying `KEYSTORE_PATH`, `STORE_PASSWORD`, and `KEY_PASSWORD` locally).

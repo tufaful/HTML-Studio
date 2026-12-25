@@ -34,4 +34,4 @@ Before opening a pull request, make sure your change respects these user-experie
 
 - Never commit `.jks` keystores, passwords, `.env` files, or API keys.
 - Pull requests run unit tests and verify the CodeMirror 6 bundle automatically via `.github/workflows/android-ci.yml`.
-- Signed Release APK and AAB builds run only on trusted pushes/manual triggers using repository secrets (`RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD`).
+- Signed Release APK and AAB builds run only on trusted pushes/manual triggers using repository secrets (`KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD`).

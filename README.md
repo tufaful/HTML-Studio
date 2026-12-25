@@ -108,4 +108,4 @@ export KEY_PASSWORD=your_key_password
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
 
-> Release builds are also automated via GitHub Actions (`.github/workflows/android-ci.yml`), which runs the full test suite and signs Release APKs & AABs using repository secrets (`RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD`). Pushing a `v*` tag automatically attaches both files to a GitHub Release.
+> Release builds are also automated via GitHub Actions (`.github/workflows/android-ci.yml`), which runs the full test suite and signs Release APKs & AABs using repository secrets (`KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD`). Pushing a `v*` tag automatically attaches both files to a GitHub Release.

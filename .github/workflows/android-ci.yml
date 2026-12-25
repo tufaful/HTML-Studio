@@ -58,28 +58,28 @@ jobs:
       - name: Validate release signing secrets
         if: github.event_name != 'pull_request'
         env:
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           missing=0
-          for var in RELEASE_KEYSTORE_BASE64 STORE_PASSWORD KEY_PASSWORD; do
+          for var in KEYSTORE_BASE64 STORE_PASSWORD KEY_PASSWORD; do
             if [ -z "${!var}" ]; then
               echo "::error::Missing required GitHub secret: $var"
               missing=1
             fi
           done
           if [ "$missing" -ne 0 ]; then
-            echo "::error::Add RELEASE_KEYSTORE_BASE64, STORE_PASSWORD, and KEY_PASSWORD in Settings -> Secrets and variables -> Actions."
+            echo "::error::Add KEYSTORE_BASE64, STORE_PASSWORD, and KEY_PASSWORD in Settings -> Secrets and variables -> Actions."
             exit 1
           fi
 
       - name: Decode upload keystore
         if: github.event_name != 'pull_request'
         env:
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          printf '%s' "$RELEASE_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$RUNNER_TEMP/my-upload-key.jks"
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$RUNNER_TEMP/my-upload-key.jks"
           chmod 600 "$RUNNER_TEMP/my-upload-key.jks"
 
       - name: Build signed Release APK & AAB
