@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.db.HtmlStudioDatabase
 import com.example.data.model.ProjectTemplates
+import com.example.data.prefs.StudioSettings
 import com.example.data.repo.ProjectRepository
 import com.example.ui.viewmodel.EditorCommand
 import com.example.ui.viewmodel.EditorEngineType
@@ -68,6 +69,8 @@ class IdeMultiFileWorkflowRobolectricTest {
     fun `opening, editing, switching, reordering, and closing multiple HTML CSS JS tabs works cleanly`() = runTest {
         val project = repo.createProjectFromTemplate("Multi Test", ProjectTemplates.findById("web_trio"))
         val vm = IdeViewModel(project.id, repo)
+        // Disable debounced auto-save so slow CI runs don't clear isDirty before unsavedOverrides() is asserted
+        vm.updateSettings(StudioSettings(autoSave = false))
 
         val emittedCommands = CopyOnWriteArrayList<EditorCommand>()
         val collectJob = backgroundScope.launch(testDispatcher) {
