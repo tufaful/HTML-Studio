@@ -144,6 +144,7 @@ jobs:
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
           shopt -s nullglob
@@ -152,8 +153,8 @@ jobs:
             echo "::error::No release APK/AAB files found to attach."
             exit 1
           fi
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "${FILES[@]}" --clobber
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --repo "$REPO" --clobber
           else
-            gh release create "$TAG" "${FILES[@]}" --title "HTML Studio $TAG" --generate-notes
+            gh release create "$TAG" "${FILES[@]}" --repo "$REPO" --title "HTML Studio $TAG" --generate-notes
           fi
