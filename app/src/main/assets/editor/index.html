@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HTML Studio CodeMirror 6</title>
+  <style>
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('jetbrains_mono.ttf') format('truetype');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    body.light-theme {
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+    #editor-root {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .cm-editor {
+      height: 100%;
+      width: 100%;
+      outline: none !important;
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="light-theme">
+  <div id="editor-root" autocorrect="off" autocapitalize="off" spellcheck="false" autocomplete="off"></div>
+  <script src="cm6.bundle.js"></script>
+</body>
+</html>

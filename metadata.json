@@ -1,0 +1,6 @@
+{
+  "name": "HTML Studio",
+  "description": "Offline-first Android Web IDE with CodeMirror 6, multi-file projects, live preview, JS console, validator, asset manager, and Liquid Glass UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

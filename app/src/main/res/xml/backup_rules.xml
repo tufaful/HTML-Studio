@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="html_studio.db" />
+    <include domain="file" path="projects/" />
+    <include domain="file" path="datastore/html_studio_prefs.preferences_pb" />
+</full-backup-content>

@@ -1,0 +1,26 @@
+{
+  "name": "html-studio-cm6-bundle",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Locally bundled CodeMirror 6 engine for HTML Studio Android Web IDE",
+  "scripts": {
+    "build": "esbuild src/editor.js --bundle --minify --format=iife --target=es2018 --outfile=../app/src/main/assets/editor/cm6.bundle.js"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.18.0",
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.9",
+    "@codemirror/lang-javascript": "^6.2.3",
+    "@codemirror/lang-json": "^6.0.1",
+    "@codemirror/lang-markdown": "^6.3.2",
+    "@codemirror/language": "^6.10.8",
+    "@codemirror/lint": "^6.8.4",
+    "@codemirror/search": "^6.5.9",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.36.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
