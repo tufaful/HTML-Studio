@@ -24,6 +24,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+          cache: gradle
 
       - name: Set up Node.js 24
         uses: actions/setup-node@v7
@@ -53,7 +54,15 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run JVM & Robolectric unit tests
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        run: |
+          for attempt in 1 2; do
+            ./gradlew :app:testDebugUnitTest --no-daemon && exit 0
+            if [ "$attempt" -eq 1 ]; then
+              echo "Gradle unit tests failed on attempt 1 (possibly transient Maven Central 429); retrying in 20s..."
+              sleep 20
+            fi
+          done
+          exit 1
 
       - name: Validate release signing secrets
         if: github.event_name != 'pull_request'
